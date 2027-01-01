@@ -1,0 +1,171 @@
+/* powerOn: mobile-first, high contrast. Theme is set by data-theme on <html>. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000;
+  --surface: #121212;
+  --text: #fff;
+  --muted: #c9c9c9;
+  --border: #8c8c8c;
+  --accent: #ffd400;
+  --on-accent: #000;
+  --success: #4dff88;
+  --error: #ff7b7b;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #f2f2f2;
+  --text: #000;
+  --muted: #333;
+  --border: #555;
+  --accent: #0033cc;
+  --on-accent: #fff;
+  --success: #00602b;
+  --error: #a80000;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  padding: .5rem .75rem;
+  border-bottom: 2px solid var(--border);
+}
+header h1 { margin: 0 auto 0 0; font-size: 1.35rem; }
+
+#map {
+  width: 100%;
+  height: 58vh;
+  height: 58dvh;
+  min-height: 280px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  isolation: isolate;
+}
+
+/* ---------- Controls ---------- */
+
+button, input, select, textarea {
+  font: inherit; /* 16px keeps iOS from zooming on focus */
+  min-height: 48px;
+  border-radius: 8px;
+}
+
+button {
+  padding: .6rem 1rem;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: progress; }
+.btn-secondary { background: transparent; border-color: var(--text); color: var(--text); }
+.btn-link { background: none; border: 0; color: inherit; text-decoration: underline; padding-inline: 0; }
+
+input, select, textarea {
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+textarea { min-height: 96px; resize: vertical; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Report form and status ---------- */
+
+#reportForm {
+  display: grid;
+  gap: .75rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem .75rem;
+  scroll-margin-top: .5rem;
+}
+#reportForm label { font-weight: 600; }
+#reportForm label :is(input, select, textarea) { margin-top: .25rem; }
+
+.location-picker { display: grid; gap: .5rem; }
+#locationReadout { color: var(--muted); }
+
+#statusMsg {
+  max-width: 40rem;
+  margin: .5rem auto;
+  padding: .6rem .75rem;
+  border-left: 6px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+}
+#statusMsg:empty { display: none; }
+#statusMsg[data-state="loading"] { border-color: var(--accent); }
+#statusMsg[data-state="success"] { border-color: var(--success); color: var(--success); }
+#statusMsg[data-state="error"] { border-color: var(--error); color: var(--error); }
+
+/* ---------- Electrician state and sign-in ---------- */
+
+#roleBadge {
+  padding: .2rem .6rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+body[data-role="electrician"] #roleBadge { border-color: var(--success); color: var(--success); }
+
+#authDialog {
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+#authDialog::backdrop { background: rgb(0 0 0 / .75); }
+#authDialog form { display: grid; gap: .75rem; }
+#authDialog h2 { margin: 0; font-size: 1.2rem; }
+.auth-error { margin: 0; color: var(--error); }
+.auth-error:empty { display: none; }
+
+/* ---------- Leaflet ---------- */
+
+:root[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9); }
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip,
+.leaflet-bar a,
+.leaflet-container .leaflet-control-attribution {
+  background: var(--bg);
+  color: var(--text);
+}
+.leaflet-popup-content-wrapper { border: 2px solid var(--border); }
+.leaflet-container .leaflet-control-attribution a { color: inherit; text-decoration: underline; }
+.leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+
+path.picked-cell { stroke: var(--text); }
+path.picked-pin { stroke: var(--bg); fill: var(--accent); }
+
+.inspector h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.report-list { margin: 0 0 .5rem; padding: 0; list-style: none; }
+.report-list li { padding: .5rem 0; border-top: 1px solid var(--border); }
+.report-list strong, .report-list small { display: block; }
+.report-list p { margin: .25rem 0; overflow-wrap: anywhere; }
+.report-list img { display: block; max-width: 100%; border-radius: 6px; }
+.inspector button { width: 100%; }
+.inspector .btn-link { width: auto; }
