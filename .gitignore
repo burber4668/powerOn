@@ -1,0 +1,18 @@
+# Local Supabase keys / secrets
+config.js
+config.local.js
+.env
+.env.*
+
+# Dependencies & build output (if added later)
+node_modules/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
